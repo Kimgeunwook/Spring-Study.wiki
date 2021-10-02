@@ -42,17 +42,5 @@
   - 테스트 코드와 싲레 코드가 거의 동시에 운영됨
   - 커버리지율이 엄청 높은 tc 작성이 가능해짐
 
-### TC 예시
-``` java
-public void testGetPageHierarchyAsXml() throws Exception {
-	makePages("PageOne", "PageOne.ChildOne", "PageTwo"); // BUILD: 테스트 자료를 만든다
 
-	submitRequest("root", "type:pages"); // OPERATE : 테스트 자료를 조작한다
-
-	assertResponseIsXML(); // CHECK : 조작한 결과가 올바른지 확인한다
-	assertResponseContains(
-		"<name>PageOne</name>", "<name>PageTwo</name>", "<name>ChildOne</name>");
-}
-
-```
 
