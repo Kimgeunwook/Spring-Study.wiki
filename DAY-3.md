@@ -99,49 +99,7 @@ DB, 네트워크 작업을 처리하는 계층
 1. 테이블의 칼럼 구조를 반영하는 VO 클래스 생성
    * 주로 테이블 설계를 기준으로 함
    * 주로 @Data annotation 이용함(setter/getter/toString 생성에 용이함)
-2. MyBatis의 Mapper 인터페이스 작성(2가지 방법)
-   * annotation 방법
-   * xml 작성 방법
-3. 작성한 Mapper 인터페이스 테스트
 
-#### 2.3.2 Mapper 인터페이스 작성 방식
-
-main>java>패키지.mapper>xxxMapper에 인터페이스 작성
-<br>
-```
-public interface BoardMapper {
-	public void refreshDatabase();
-	public void insert(BoardVO board);
-	public Integer insertSelectKey(BoardVO board);
-}
-```
-
-<details markdown="1">
-<summary>annotation 작성 방식</summary>
-xxxMapper 인터페이스 함수위에 다음과 같이 작성<br>
-
-```    
-    @SelectKey(statement = "select max(bno)+1 from tbl_board", keyProperty = "bno",before = true,resultType = Long.class)
-    @Insert("insert into tbl_board(bno,title,content,writer) values (#{bno},#{title},#{content},#{writer})")
-    public void insertSelectKey(BoardVO board);
-```    
-</details>
-
-<details markdown="1">
-<summary>xml 작성 방식</summary>
-xxxMapper 인터페이스에는 추상 메쏘드만 남기고, 구현은 main>resources>패키지.mapper>xxxMapper.xml 에 작성<br>
-
-```    
-    	<insert id="insertSelectKey">
-		<selectKey keyProperty="bno" order="BEFORE" resultType="long"> 
-                     select MAX(bno)+1 from tbl_board
-		</selectKey>
-		insert into tbl_board (bno,title,content, writer)
-		values (#{bno}, #{title}, #{content}, #{writer})
-	</insert>
-```   
-
-</details>
 
 <hr>
 
