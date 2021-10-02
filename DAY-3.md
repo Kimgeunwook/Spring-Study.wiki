@@ -1,0 +1,147 @@
+## Day 3
+> 모임날짜: 2020-08-23(일)  
+> 참여자: `강인한, 김근욱, 최승연`  
+> 주제: 기본적인 웹 게시물 관리(CRUD 구현) (7장 ~ 11장)
+
+## Contents  
+### 1. 스프링 MVC 프로젝트 기본 구성  
+  1.1 기본 구성<br>
+  1.2 명명 규칙    
+### 2. 간단한 CRUD 구현
+  2.1 presentation 계층(화면 처리)<br>
+  2.2 business 계층<br> 
+  2.3 persistence 계층<br> 
+<hr>
+
+### 1. 스프링 MVC 프로젝트 기본 구성<br>
+목표: 스프링 MVC를 이용하는 웹 프로젝트 구조에 대한 전체적인 이해
+<details markdown="1">
+<summary>1.1 기본 구성</summary> 
+<img src="https://mblogthumb-phinf.pstatic.net/20140727_9/limoremo_1406466439752nIIVL_PNG/072714_1307_3TierArchit3.png?type=w2" width="400" height="500"> 
+<br>
+(출처: https://m.blog.naver.com/limoremo/220073573980)
+
+``` 
+    * Presentaion(Client) 계층: 화면에 보여주는 기술을 사용하는 영역
+      - Servlet/JSP(root-context.xml, servlet-context.xml) , 스프링 MVC가 담당
+      - 사용자에게 인터페이스 제공
+
+    * Business(Application) 계층: 비즈니스 로직(고객의 요구사항)을 담고 있는 영역
+      - 고객의 요구사항과 일치하는 것이 중요함
+      - 주로 'xxxService'와 같은 명명규칙을 따름
+      - Spring Core 영역(흔히 POJO영역)
+
+    * Persistence(Data) 계층: 데이터 보관/사용 방식에 대한 설계가 들어가는 영역
+      - 데이터베이스, 네트워크와 관련된 구현
+      - MyBatis 이용
+```    
+</details>    
+
+
+<details markdown="1">
+<summary>1.2 명명 규칙</summary> 
+		<ol>
+			<li><i>xxxController</i>: controller 클래스 </li>
+			<li><i>xxxService, xxxServiceImpl</i>: 비즈니스 영역을 담당하는 인터페이스, 인터페이스를 구현한 클래스</li>
+                        <li><i>xxxDAO(Data-Access-Object)</i>: DB를 사용해 데이터를 조회하거나 조작하는 기능을 담당하는 것으로 Service에 의해 호출되어 사용됨(별도의 DAO를 구성하지 않고 Mapper 인터페이스를 활용하기도 함)   </li>
+                        <li><i>xxxRepository</i>: JPA와 같은 ORM을 사용하게 되면 객체 단위로 테이블을 관리하고 DAO와 유사한 역할 </li>
+                        <li><i>VO, DTO</i> : 데이터를 담고 있는 객체
+<ul>
+<li>VO(Value Object): read only의 목적이 강함, immutable 한 데이터 ex. BoardVO</li>
+<li>DTO(Data Transfer Object): 데이터 수집의 목적이 강함</li>
+</ul></li>
+</ol>
+</details>
+<hr>
+
+## 2. CRUD 구현<br>
+목표: 등록, 조회, 수정, 삭제가 가능한 간단한 게시판 웹 만들기<br>
+### url request 시 spring 내부 흐름도<br>
+controller -> service -> mapper(db작업) -> (controller : model 반환) -> view <br>
+<img src="https://user-images.githubusercontent.com/48347010/90984263-d6db7c00-e5ae-11ea-9241-c6acc6b36d8a.png" width="700" height="600">
+<br>
+출처 <a href="https://www.slideshare.net/hanmomhanda/spring-mvc-fullflow" target="_blank"> SpringMVC 전체 흐름 알아보기 2페이지 </a>
+
+<br>
+
+### 2.1 presentation 계층(화면 처리)
+<img src="https://user-images.githubusercontent.com/48347010/90983056-4f8a0a80-e5a6-11ea-8626-c4c6a18efc31.png" width="800" height="300">
+<br>
+출처: 코드로 배우는 스프링 웹 프로젝트 : 현업 개발을 위한 단계별 실습서[개정판] 267쪽
+
+<hr>
+
+### 2.2 business 계층       
+서비스 로직을 기준으로 처리하는 계층
+#### 2.2.1 설정
+ 인터페이스를 이용한 느슨한 결합 방법 <br>
+ 즉, <i>xxxService 인터페이스 와 이것을 구현한 xxxServiceImpl로 동작함 </I>
+ * ServiceImpl 에서는 xxxMapper 를 주입받아, 이용함
+
+#### 2.2.2 [2.3.1 설정] 에 대한 고찰
+인터페이스를 만들어두면, 사용하는 db를 바꿀 때 수정이 용이함
+<details markdown="1">
+
+<summary>보기</summary>
+<ol>
+<li>1. https://cheese10yun.github.io/spring-oop-04/</li>
+<li>2. https://elvis-note.tistory.com/entry/9-Spring-MVC-2-Service와-ServiceImpl</li>
+</ol>
+
+</details>
+
+<hr>
+
+### 2.3 persistence 계층   
+DB, 네트워크 작업을 처리하는 계층
+
+#### 2.3.1 처리 순서
+1. 테이블의 칼럼 구조를 반영하는 VO 클래스 생성
+   * 주로 테이블 설계를 기준으로 함
+   * 주로 @Data annotation 이용함(setter/getter/toString 생성에 용이함)
+2. MyBatis의 Mapper 인터페이스 작성(2가지 방법)
+   * annotation 방법
+   * xml 작성 방법
+3. 작성한 Mapper 인터페이스 테스트
+
+#### 2.3.2 Mapper 인터페이스 작성 방식
+
+main>java>패키지.mapper>xxxMapper에 인터페이스 작성
+<br>
+```
+public interface BoardMapper {
+	public void refreshDatabase();
+	public void insert(BoardVO board);
+	public Integer insertSelectKey(BoardVO board);
+}
+```
+
+<details markdown="1">
+<summary>annotation 작성 방식</summary>
+xxxMapper 인터페이스 함수위에 다음과 같이 작성<br>
+
+```    
+    @SelectKey(statement = "select max(bno)+1 from tbl_board", keyProperty = "bno",before = true,resultType = Long.class)
+    @Insert("insert into tbl_board(bno,title,content,writer) values (#{bno},#{title},#{content},#{writer})")
+    public void insertSelectKey(BoardVO board);
+```    
+</details>
+
+<details markdown="1">
+<summary>xml 작성 방식</summary>
+xxxMapper 인터페이스에는 추상 메쏘드만 남기고, 구현은 main>resources>패키지.mapper>xxxMapper.xml 에 작성<br>
+
+```    
+    	<insert id="insertSelectKey">
+		<selectKey keyProperty="bno" order="BEFORE" resultType="long"> 
+                     select MAX(bno)+1 from tbl_board
+		</selectKey>
+		insert into tbl_board (bno,title,content, writer)
+		values (#{bno}, #{title}, #{content}, #{writer})
+	</insert>
+```   
+
+</details>
+
+<hr>
+
