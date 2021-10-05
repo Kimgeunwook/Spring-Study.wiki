@@ -57,11 +57,9 @@
     - 이항 함수
         - 자연적인 순서에 의해 2개인건 ㄱㅊ ex. Point클래스(좌표는 점 2개니까)
         - assertEquals(expected, actual)은 자연적인 순서가 아니므로 순서를 기억해야한다는 단점이 있음
-    - 삼항 함수(p.53)
-        - ***부동 소수점 비교 예시가 잘 이해 안감***
     - 인수 객체
         - 인수가 2, 3개 필요하다면 독자적인 클래스 변수로 선언할 가능성을 고려해봐야함
-            ex. makeCircle(double x, double y, double radius) 
+            ex. makeCircle(double x, double y, double radius) https://github.com/Kimgeunwook/Spring-Study/wiki/_new
             → makeCircle(Point center, double radius)  
     - 동사와 키워드
         - 단항 함수: 함수와 인수가 동사/명사 쌍을 이뤄야 함
