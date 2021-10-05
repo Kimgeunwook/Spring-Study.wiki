@@ -74,6 +74,7 @@ public class ExampleListener {
 >   의존성 주입은 스프링이 ‘A는 B가 필요하다’ 라는 것을 미리 알고 B객체에 대한 레퍼런스를 A에게 주입해준다는 것!  
 >   위 예시에서 A와 B 같이 스프링이 관리하는 객체들을 'Bean' 이라고 부르고, 스프링에서 이 Bean들을 관리하는 객체를 Application Context 라고 한다.  
 >   Application Context는 Bean들을 생성하고 관계를 맺는 역할을 한다.  
+>   Application Context는 pre-loading beanfactory는 lazy-loading 사용.  
 #### 1.3 스프링의 동작  
 * 과정
 1. 스프링 프레임워크가 시작되면 먼저 스프링이 사용하는 메모리 영역(=Context)을 만든다. (= Application Context 라는 이름의 객체)
